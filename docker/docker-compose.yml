@@ -1,0 +1,30 @@
+# PortBee with Docker Compose. Put this file in a folder of its own (for example /opt/portbee) and
+# run:  docker compose up -d
+# Then open http://YOUR-SERVER:8080. The one-time setup code is in: docker compose logs portbee
+#
+# Update: docker compose pull && docker compose up -d   (the data folder stays as it is)
+
+services:
+  portbee:
+#    image: ghcr.io/im-malik/portbee:latest
+    image: portbee
+    container_name: portbee
+    restart: unless-stopped
+    # PortBee sits directly on the server's network, so subnet scans see MAC addresses, IPAM's ARP
+    # and traceroute work as on a normal install, and it answers on the server's own ports 8080
+    # (HTTP) and 8443 (HTTPS). Linux servers only; for Docker Desktop see the bridge version below.
+    network_mode: host
+    volumes:
+      # Everything PortBee keeps, in ./data next to this file: back this folder up.
+      - ./data:/opt/portbee/data
+    environment:
+      # Time zone for schedules and times in the audit log.
+      TZ: Etc/UTC
+      # Another port: PORT: "9090"
+
+  # Docker Desktop (Windows, Mac), or to keep PortBee off the host network: remove the
+  # network_mode line above and add these instead. Subnet scans then can't see MAC addresses,
+  # and traceroute shows Docker's own hop first.
+  # ports:
+  #    - "8080:8080"
+  #    - "8443:8443"

@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "./themes.css";
+
+@theme {
+  --font-sans:
+    "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono:
+    "Cascadia Mono", "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Content area */
+  --color-bg: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-raised: #f0f2f5;
+  --color-fg: #14202e;
+  --color-muted: #566376;
+  --color-faint: #8793a4;
+  --color-border: #e1e6ec;
+  --color-border-strong: #c8d0da;
+
+  /* Accent */
+  --color-accent: #0e7490;
+  --color-accent-hover: #0b5f75;
+  --color-accent-fg: #ffffff;
+  --color-accent-soft: #e2f3f7;
+
+  /* Status: text colours dark enough to read (4.5:1 or more on every background); the lights
+     themselves (the dots) keep the brighter "led" colours. */
+  --color-up: #157d44;
+  --color-down: #c53a2d;
+  --color-idle: #956216;
+  --color-up-led: #178a4b;
+  --color-down-led: #c93b2e;
+  --color-idle-led: #b0741a;
+  /* Form fields' outline: 3:1 or more, so you can see where to type. */
+  --color-field: #798ca5;
+
+  /* Sidebar: light, like the page (each theme sets its own) */
+  --color-side: #ffffff;
+  --color-side-fg: #14202e;
+  --color-side-muted: #566376;
+  --color-side-active: #e2f3f7;
+  --color-side-line: #e1e6ec;
+  --color-side-accent: #0e7490;
+
+  --shadow-panel: 0 1px 2px rgb(20 32 46 / 0.04);
+  --font-note: var(--font-sans);
+}
+
+/* A page with no theme set follows the operating system's light or dark mode. Every theme in
+   themes.css is always the same. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-bg: #0c1218;
+    --color-surface: #121a23;
+    --color-raised: #18222d;
+    --color-fg: #e6ecf3;
+    --color-muted: #9aa8b9;
+    --color-faint: #6c7a8c;
+    --color-border: #213041;
+    --color-border-strong: #304358;
+
+    --color-accent: #3bb4d0;
+    --color-accent-hover: #5cc4dc;
+    --color-accent-fg: #04222c;
+    --color-accent-soft: #11313c;
+
+    --color-up: #3fd283;
+    --color-down: #ff6f61;
+    --color-idle: #f0b34a;
+    --color-up-led: #3fd283;
+    --color-down-led: #ff6f61;
+    --color-idle-led: #f0b34a;
+    --color-field: #506f92;
+
+    --color-side: #090f16;
+    --color-side-fg: #e3e9f1;
+    --color-side-muted: #8493a6;
+    --color-side-active: #15212e;
+    --color-side-line: #18232f;
+    --color-side-accent: #38bdf8;
+
+    --shadow-panel: none;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  html,
+  body,
+  #app {
+    min-height: 100%;
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-accent);
+  }
+
+  ::selection {
+    background-color: var(--color-accent-soft);
+  }
+
+  /*
+   * Scrollbars in the colours of the look in use. Each theme sets the --sb-* values; the track is
+   * see-through, so a bar matches whatever it scrolls over (page, panel, sidebar).
+   */
+  :root {
+    --sb-size: 12px;
+    --sb-thumb: var(--color-border-strong);
+    --sb-thumb-hover: var(--color-faint);
+    --sb-ring: transparent;
+    --sb-ring-width: 0px;
+    --sb-gap: 3px;
+  }
+  ::-webkit-scrollbar {
+    width: var(--sb-size);
+    height: var(--sb-size);
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--sb-thumb);
+    background-clip: padding-box;
+    border: var(--sb-gap) solid transparent;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 var(--sb-ring-width) var(--sb-ring);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--sb-thumb-hover);
+  }
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-accent);
+  }
+  /* Firefox has no ::-webkit-scrollbar: it gets the same colours on its thin bar. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--sb-thumb) transparent;
+      scrollbar-width: thin;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/*
+ * Buttons that can't be pressed: flat and quiet in every theme (not a faded copy of the real button,
+ * which looks broken). Outside the layers so it wins over the themes' button styles.
+ */
+:root .pn-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+:root .pn-btn.pn-btn-default:disabled {
+  opacity: 1;
+  background: var(--color-raised);
+  color: var(--color-muted);
+  border: 1px dashed var(--color-field);
+  box-shadow: none;
+  transform: none;
+}
+
+/* Hover cards on the switch diagram are for reading only: clicks go through to the ports under them. */
+[data-radix-popper-content-wrapper]:has(> .pn-tip-passthrough) {
+  pointer-events: none;
+}
+
+/* A button's note beside "Run these?": pops in once to catch the eye (not with reduced motion). */
+@keyframes pn-run-note-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(0) scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pn-run-note {
+    animation: pn-run-note-in 420ms ease-out 120ms both;
+  }
+}

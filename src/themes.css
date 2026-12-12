@@ -1,0 +1,638 @@
+/*
+ * PortBee themes. A theme only changes how things look: the same screens, the same code.
+ *
+ * Every colour, font, corner and shadow comes from the tokens in styles.css. A theme sets
+ * data-theme on <html> and overrides those tokens, plus a few shared parts that carry a
+ * "pn-" class (panels, buttons, fields, badges, status, navigation, IPAM blocks).
+ *
+ *   honey             Honey: PortBee's colours, dark sidebar and light page (the default)
+ *   honey-dark        Honey dark: all dark
+ *   classic           Classic: blue and grey, dark sidebar and light page
+ *   classic-dark      Classic dark: all dark
+ *   bold              Comic: thick ink lines, hard shadows, flat friendly colour
+ *   cards             Notepad: paper cards on a desk, ink blue, highlighter and stamps
+ *
+ * None follows the computer's light or dark setting: each is always the same.
+ *
+ * Fonts are bundled (no internet needed). A browser only downloads a font when a theme uses it.
+ */
+@import "@fontsource/schibsted-grotesk/latin-400.css";
+@import "@fontsource/schibsted-grotesk/latin-500.css";
+@import "@fontsource/schibsted-grotesk/latin-700.css";
+@import "@fontsource/schibsted-grotesk/latin-800.css";
+@import "@fontsource/schibsted-grotesk/latin-900.css";
+@import "@fontsource/space-mono/latin-400.css";
+@import "@fontsource/space-mono/latin-700.css";
+@import "@fontsource/bricolage-grotesque/latin-400.css";
+@import "@fontsource/bricolage-grotesque/latin-500.css";
+@import "@fontsource/bricolage-grotesque/latin-600.css";
+@import "@fontsource/bricolage-grotesque/latin-700.css";
+@import "@fontsource/bricolage-grotesque/latin-800.css";
+@import "@fontsource/dm-mono/latin-400.css";
+@import "@fontsource/dm-mono/latin-500.css";
+@import "@fontsource/caveat/latin-600.css";
+
+/* ---- Classic: the light page from styles.css with a dark sidebar; Classic dark ------------- */
+
+:root[data-theme="classic"] {
+  color-scheme: light;
+  --color-side: #0f1a28;
+  --color-side-fg: #e3e9f1;
+  --color-side-muted: #8b9aad;
+  --color-side-active: #1a293c;
+  --color-side-line: #1a2533;
+  --color-side-accent: #38bdf8;
+}
+
+:root[data-theme="classic-dark"] {
+  color-scheme: dark;
+  --color-bg: #0c1218;
+  --color-surface: #121a23;
+  --color-raised: #18222d;
+  --color-fg: #e6ecf3;
+  --color-muted: #9aa8b9;
+  --color-faint: #6c7a8c;
+  --color-border: #213041;
+  --color-border-strong: #304358;
+  --color-accent: #3bb4d0;
+  --color-accent-hover: #5cc4dc;
+  --color-accent-fg: #04222c;
+  --color-accent-soft: #11313c;
+  --color-up: #3fd283;
+  --color-down: #ff6f61;
+  --color-idle: #f0b34a;
+  --color-up-led: #3fd283;
+  --color-down-led: #ff6f61;
+  --color-idle-led: #f0b34a;
+  --color-field: #506f92;
+  --color-side: #090f16;
+  --color-side-fg: #e3e9f1;
+  --color-side-muted: #8493a6;
+  --color-side-active: #15212e;
+  --color-side-line: #18232f;
+  --color-side-accent: #38bdf8;
+  --shadow-panel: none;
+}
+
+/* ---- Bold outline -------------------------------------------------------------------------- */
+
+:root[data-theme="bold"] {
+  color-scheme: light;
+  --ink: #141414;
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --color-bg: #fff8ec;
+  --color-surface: #ffffff;
+  --color-raised: #f6efe1;
+  --color-fg: #141414;
+  --color-muted: #4f4a40;
+  --color-faint: #857d6d;
+  --color-border: #e7dfcf;
+  --color-border-strong: #141414;
+
+  --color-accent: #141414;
+  --color-accent-hover: #2b2b2b;
+  --color-accent-fg: #ffd966;
+  --color-accent-soft: #ffd966;
+
+  --color-up: #1b794f;
+  --color-down: #c33b27;
+  --color-idle: #9d5c0b;
+  --color-up-led: #1f8a5a;
+  --color-down-led: #d23f2a;
+  --color-idle-led: #b0670c;
+  --color-field: #141414;
+
+  --color-side: #fff8ec;
+  --color-side-fg: #141414;
+  --color-side-muted: #4f4a40;
+  --color-side-active: #ffd966;
+  --color-side-line: #141414;
+  --color-side-accent: #141414;
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-panel: 6px 6px 0 var(--ink);
+  /* Scrollbars: a yellow thumb with an ink outline, like the buttons. */
+  --sb-size: 15px;
+  --sb-thumb: #ffd966;
+  --sb-thumb-hover: #ffc933;
+  --sb-ring: var(--ink);
+  --sb-ring-width: 2px;
+  --sb-gap: 2px;
+
+  /* One soft colour per group of tools. */
+  --group-scan: #9fcaff;
+  --group-diagnose: #ffd966;
+  --group-lookup: #8fe3bf;
+  --group-plan: #cbb3ff;
+  --group-protect: #ff9d87;
+}
+
+[data-theme="bold"] .pn-panel {
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+[data-theme="bold"] .pn-panel-head {
+  border-bottom: 2.5px solid var(--ink);
+}
+[data-theme="bold"] .pn-panel-title {
+  font-weight: 800;
+  font-size: 15px;
+}
+[data-theme="bold"] .pn-page-title {
+  font-weight: 900;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+}
+[data-theme="bold"] .pn-btn {
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  font-weight: 700;
+}
+[data-theme="bold"] .pn-btn-default,
+[data-theme="bold"] .pn-btn-secondary {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+[data-theme="bold"] .pn-btn-default:active,
+[data-theme="bold"] .pn-btn-secondary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+[data-theme="bold"] .pn-btn-ghost {
+  border-color: transparent;
+}
+[data-theme="bold"] .pn-btn-destructive {
+  background: #ffd8cf;
+  color: #8f1d0f;
+}
+[data-theme="bold"] .pn-field {
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+}
+[data-theme="bold"] .pn-badge {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-weight: 700;
+  color: var(--ink);
+  background: #ffffff;
+}
+[data-theme="bold"] .pn-badge-accent {
+  background: var(--group-plan);
+}
+[data-theme="bold"] .pn-status {
+  font-weight: 700;
+}
+[data-theme="bold"] .pn-led {
+  border: 2px solid var(--ink);
+  width: 11px;
+  height: 11px;
+  box-shadow: none;
+}
+[data-theme="bold"] .pn-tab[aria-selected="true"] {
+  border-bottom: 3px solid var(--ink);
+  font-weight: 800;
+}
+
+/* Navigation: chunky items, each tool with its group's colour chip. */
+[data-theme="bold"] .pn-side {
+  border-right: 2.5px solid var(--ink);
+}
+[data-theme="bold"] .pn-nav-group {
+  font-weight: 800;
+  color: var(--ink);
+}
+[data-theme="bold"] .pn-nav-item {
+  border: 2.5px solid transparent;
+  border-radius: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+[data-theme="bold"] .pn-nav-item:hover {
+  background: #ffffff;
+  border-color: var(--ink);
+}
+[data-theme="bold"] .pn-nav-item[aria-current="page"] {
+  background: #ffd966;
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 800;
+}
+[data-theme="bold"] .pn-nav-item svg {
+  box-sizing: content-box;
+  padding: 2px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  color: var(--ink);
+}
+[data-theme="bold"] .pn-nav-item[data-group="Inventory"] svg {
+  background: var(--group-plan);
+}
+[data-theme="bold"] .pn-nav-item[data-group="Troubleshoot"] svg {
+  background: var(--group-scan);
+}
+[data-theme="bold"] .pn-nav-item[data-group="Switches"] svg {
+  background: var(--group-lookup);
+}
+[data-theme="bold"] .pn-nav-item[data-group="Automate"] svg {
+  background: var(--group-protect);
+}
+[data-theme="bold"] .pn-nav-item[data-group="Utilities"] svg {
+  background: var(--group-diagnose);
+}
+[data-theme="bold"] .pn-nav-bar {
+  display: none;
+}
+
+/* IPAM address-space blocks. */
+[data-theme="bold"] .pn-strip {
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+}
+[data-theme="bold"] .pn-strip[aria-current="true"] {
+  background: var(--group-plan);
+  box-shadow: 4px 4px 0 var(--ink);
+  outline: none;
+}
+[data-theme="bold"] .pn-strip-free {
+  border: 2.5px dashed var(--ink);
+  border-radius: 12px;
+  background: var(--color-bg);
+}
+
+/* ---- Index cards --------------------------------------------------------------------------- */
+
+:root[data-theme="cards"] {
+  color-scheme: light;
+  --ink: #2a2e36;
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --font-note: "Caveat", "Segoe Print", cursive;
+
+  --color-bg: #e6dfd0;
+  --color-surface: #fffdf7;
+  --color-raised: #f4edde;
+  --color-fg: #22262e;
+  --color-muted: #555b66;
+  --color-faint: #858a94;
+  --color-border: #ddd3bf;
+  --color-border-strong: #2a2e36;
+
+  --color-accent: #24427a;
+  --color-accent-hover: #1a3260;
+  --color-accent-fg: #fffdf7;
+  --color-accent-soft: #ffe680;
+
+  --color-up: #2a6d3f;
+  --color-down: #b33128;
+  --color-idle: #89550b;
+  --color-up-led: #2f7a46;
+  --color-down-led: #c8372d;
+  --color-idle-led: #9a5f0c;
+  --color-field: #2a2e36;
+
+  --color-side: #e6dfd0;
+  --color-side-fg: #22262e;
+  --color-side-muted: #555b66;
+  --color-side-active: #fffdf7;
+  --color-side-line: #2a2e36;
+  --color-side-accent: #24427a;
+  /* Scrollbars: a paper tab with a thin ink line. */
+  --sb-size: 13px;
+  --sb-thumb: #d6cab1;
+  --sb-thumb-hover: #c4b694;
+  --sb-ring: var(--ink);
+  --sb-ring-width: 1.5px;
+  --sb-gap: 2px;
+
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-panel: 3px 4px 0 #cfc5b0;
+}
+
+[data-theme="cards"] .pn-panel {
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background-color: #fffef9;
+  box-shadow: 3px 4px 0 #cfc5b0;
+}
+[data-theme="cards"] .pn-panel-head {
+  border-bottom: 1.5px solid #e7a3a0;
+}
+[data-theme="cards"] .pn-panel-title {
+  font-weight: 800;
+  font-size: 15px;
+}
+[data-theme="cards"] .pn-page-title {
+  font-weight: 800;
+  font-size: 32px;
+  letter-spacing: -0.03em;
+}
+[data-theme="cards"] .pn-btn {
+  border: 1.5px solid var(--ink);
+  border-radius: 7px;
+  font-weight: 700;
+}
+[data-theme="cards"] .pn-btn-default {
+  box-shadow: 2px 3px 0 var(--ink);
+}
+[data-theme="cards"] .pn-btn-ghost {
+  border-color: transparent;
+}
+[data-theme="cards"] .pn-field {
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  background-color: #fffef9;
+}
+/* Facts like a VLAN number look highlighted with a marker. */
+[data-theme="cards"] .pn-badge {
+  border-radius: 2px;
+  padding: 0 4px;
+  color: var(--color-fg);
+  background: linear-gradient(transparent 45%, #ffe680 45%, #ffe680 92%, transparent 92%);
+  font-weight: 600;
+}
+/* Status reads like a rubber stamp. */
+[data-theme="cards"] .pn-status {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  padding: 1px 6px;
+  transform: rotate(-2deg);
+}
+[data-theme="cards"] .pn-status .pn-led {
+  display: none;
+}
+[data-theme="cards"] .pn-empty-title {
+  font-family: var(--font-note);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+[data-theme="cards"] .pn-tab[aria-selected="true"] {
+  border-bottom-color: var(--ink);
+}
+
+/* Navigation: index dividers. The open tool is a white tab joined to the page. */
+[data-theme="cards"] .pn-side {
+  border-right: 1.5px solid var(--ink);
+}
+[data-theme="cards"] .pn-nav-group {
+  font-family: var(--font-note);
+  font-size: 20px;
+  font-weight: 600;
+  color: #24427a;
+}
+[data-theme="cards"] .pn-nav-item {
+  background: #f2dfae;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px 0 0 8px;
+  color: var(--ink);
+  font-weight: 600;
+}
+[data-theme="cards"] .pn-nav-item:hover {
+  background: #f7e8c1;
+}
+[data-theme="cards"] .pn-nav-item[aria-current="page"] {
+  background: #fffdf7;
+  color: var(--ink);
+  font-weight: 800;
+}
+@media (min-width: 768px) {
+  /* The tabs run to the sidebar's edge. The menu has no right padding for that, rather than the tabs
+     reaching past it: the menu scrolls when the window is short, and anything past it would be cut off. */
+  [data-theme="cards"] .pn-side nav {
+    padding-right: 0;
+  }
+  [data-theme="cards"] .pn-nav-item {
+    border-right: 0;
+  }
+  [data-theme="cards"] .pn-nav-item[aria-current="page"] {
+    position: relative;
+    z-index: 1;
+  }
+}
+[data-theme="cards"] .pn-nav-item svg {
+  color: #24427a;
+}
+[data-theme="cards"] .pn-nav-bar {
+  display: none;
+}
+[data-theme="cards"] .pn-side-note {
+  font-family: var(--font-note);
+  font-size: 18px;
+  line-height: 1.15;
+  color: #24427a;
+}
+
+/* IPAM address-space blocks: cards, and empty slots. */
+[data-theme="cards"] .pn-strip {
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background-color: #fffef9;
+  box-shadow: 2px 3px 0 #d8cfbb;
+}
+[data-theme="cards"] .pn-strip[aria-current="true"] {
+  border: 2.5px solid var(--color-accent);
+  background-color: #fffef9;
+  box-shadow: 3px 4px 0 var(--color-accent);
+  outline: none;
+}
+[data-theme="cards"] .pn-strip[aria-current="true"] .pn-strip-name {
+  background: linear-gradient(transparent 50%, #ffe680 50%);
+}
+[data-theme="cards"] .pn-strip-free {
+  border: 1.5px dashed #6b6f78;
+  background: transparent;
+  border-radius: 6px;
+}
+
+/* Buttons that can't be pressed shouldn't look raised. */
+:root[data-theme="bold"] .pn-btn:disabled,
+:root[data-theme="cards"] .pn-btn:disabled {
+  box-shadow: none;
+  transform: none;
+}
+
+/* Certs & Licenses: how-close badges. */
+:root[data-theme="bold"] .pn-due {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0 7px;
+  box-shadow: none;
+  font-weight: 800;
+}
+:root[data-theme="bold"] .pn-due[data-level="ok"] {
+  border-color: transparent;
+}
+/* The outline follows urgency too, so the farthest one doesn't look the most serious. */
+:root[data-theme="bold"] .pn-due[data-level="week"] {
+  border-color: var(--color-down);
+}
+:root[data-theme="bold"] .pn-due[data-level="month"] {
+  border-color: var(--color-idle);
+}
+:root[data-theme="bold"] .pn-due[data-level="quarter"] {
+  border-color: var(--color-faint);
+}
+:root[data-theme="bold"] .pn-choice[aria-checked="true"] {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+:root[data-theme="cards"] .pn-due {
+  border-radius: 2px;
+  box-shadow: none;
+}
+/* The outlines follow urgency (this theme draws them as borders, not rings). */
+:root[data-theme="cards"] .pn-due[data-level="week"] {
+  border: 1.5px solid var(--color-down);
+}
+:root[data-theme="cards"] .pn-due[data-level="quarter"] {
+  border: 1px solid var(--color-faint);
+}
+/* An expired item gets the rubber stamp. */
+:root[data-theme="cards"] .pn-due[data-level="expired"] {
+  background: transparent;
+  color: var(--color-down);
+  border: 1.5px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+
+/* Profile menu, top right. */
+:root[data-theme="bold"] .pn-profile {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 700;
+}
+:root[data-theme="bold"] .pn-avatar {
+  border: 2px solid var(--ink);
+  background: var(--group-plan);
+  color: var(--ink);
+}
+:root[data-theme="bold"] .pn-menu {
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+:root[data-theme="cards"] .pn-profile {
+  border-color: var(--ink);
+  background: #fffdf7;
+}
+:root[data-theme="cards"] .pn-avatar {
+  background: #ffe680;
+  color: var(--color-fg);
+}
+
+/* ---- Honey: PortBee's own colours, from the logo (the default look) ------------------------- */
+/* Honey yellow #F5B82E, near-black #17191E, and the logo's green #3FD17A and orange #FF8A1F lights. */
+
+:root[data-theme="honey"] {
+  color-scheme: light;
+  --color-bg: #faf6ec;
+  --color-surface: #ffffff;
+  --color-raised: #f6efdf;
+  --color-fg: #17191e;
+  --color-muted: #5a5850;
+  --color-faint: #8d877a;
+  --color-border: #ece3cf;
+  --color-border-strong: #d8cbaf;
+  /* Main buttons: charcoal with honey text, the "BEE" block turned around. */
+  --color-accent: #17191e;
+  --color-accent-hover: #2c2f36;
+  --color-accent-fg: #f5b82e;
+  --color-accent-soft: #fdefc6;
+  /* The logo's lights for the dots; text in deeper shades of them, so it reads on white and cream. */
+  --color-up: #197a43;
+  --color-down: #c43828;
+  --color-idle: #a65609;
+  --color-up-led: #1f9a55;
+  --color-down-led: #d4402f;
+  --color-idle-led: #d9700c;
+  --color-field: #9e854d;
+  --color-side: #17191e;
+  --color-side-fg: #f6f2e8;
+  --color-side-muted: #a7a194;
+  --color-side-active: #2a2c31;
+  --color-side-line: #24262b;
+  --color-side-accent: #f5b82e;
+  --shadow-panel: 0 1px 2px rgb(23 25 30 / 0.05);
+}
+
+:root[data-theme="honey-dark"] {
+  color-scheme: dark;
+  --color-bg: #111215;
+  --color-surface: #191b1f;
+  --color-raised: #212328;
+  --color-fg: #f4f1ea;
+  --color-muted: #a8a397;
+  --color-faint: #76726a;
+  --color-border: #2a2c32;
+  --color-border-strong: #3a3d44;
+  --color-accent: #f5b82e;
+  --color-accent-hover: #ffc94d;
+  --color-accent-fg: #17191e;
+  --color-accent-soft: #3a2f14;
+  --color-up: #3fd17a;
+  --color-down: #ff6b5b;
+  --color-idle: #ff8a1f;
+  --color-up-led: #3fd17a;
+  --color-down-led: #ff6b5b;
+  --color-idle-led: #ff8a1f;
+  --color-field: #696e7b;
+  --color-side: #0b0c0e;
+  --color-side-fg: #f4f1ea;
+  --color-side-muted: #8f8a80;
+  --color-side-active: #1f2125;
+  --color-side-line: #1b1d21;
+  --color-side-accent: #f5b82e;
+}
+
+/* The selected sidebar item gets a honey bar; in light, selected chips and tabs go honey too. */
+:root[data-theme^="honey"] .pn-nav-item[aria-current="page"] {
+  color: var(--color-side-fg);
+}
+
+/* Filter chips (Port Inspector's scope and states, Certs & Licenses' Ending soon): in the themes'
+   own outline, so they don't stay in the plain look. */
+:root[data-theme="bold"] .pn-chip {
+  border: 2px solid var(--ink);
+  font-weight: 600;
+  color: var(--ink);
+}
+:root[data-theme="bold"] .pn-chip[aria-pressed="true"] {
+  background: #ffd966;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-weight: 800;
+}
+:root[data-theme="cards"] .pn-chip {
+  border: 1.5px solid var(--ink);
+  background: #fffef9;
+  color: var(--ink);
+}
+:root[data-theme="cards"] .pn-chip[aria-pressed="true"] {
+  background: #ffe680;
+  font-weight: 700;
+}
+
+/* Sidebar items: the thick outlines made them taller than in the other themes; same height now. */
+/* Bold: the framed icon is 24px tall, so less padding around it. */
+[data-theme="bold"] .pn-nav-item {
+  padding-block: 4px;
+}
+[data-theme="cards"] .pn-nav-item {
+  padding-block: 7px;
+}

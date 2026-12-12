@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.59 16.61 195.48 195.48"><title>PortBee</title><rect x="-2.59" y="16.61" width="195.48" height="195.48" rx="40" fill="#FFF4D6"/>
+<path d="M106 114 C 102 160, 60 140, 46 168" fill="none" stroke="#17191E" stroke-width="5" stroke-linecap="round"/>
+<g transform="rotate(22 42 180)">
+<rect x="32" y="168" width="20" height="24" rx="3" fill="#F5B82E" stroke="#17191E" stroke-width="3.5"/>
+<g stroke="#17191E" stroke-width="2" stroke-linecap="round"><line x1="36.5" y1="183" x2="36.5" y2="188"/><line x1="40" y1="183" x2="40" y2="188"/><line x1="43.5" y1="183" x2="43.5" y2="188"/><line x1="47" y1="183" x2="47" y2="188"/></g>
+</g>
+<g transform="translate(118 82) rotate(20) scale(0.78) translate(-100 -108)">
+<ellipse cx="70" cy="82" rx="24" ry="13" transform="rotate(-30 70 82)" fill="#FFFFFF" stroke="#17191E" stroke-width="4.5"/>
+<ellipse cx="130" cy="82" rx="24" ry="13" transform="rotate(30 130 82)" fill="#FFFFFF" stroke="#17191E" stroke-width="4.5"/>
+<path d="M68 90 L132 90 L132 142 L116 142 L116 154 L84 154 L84 142 L68 142 Z" fill="#F5B82E" stroke="#17191E" stroke-width="5" stroke-linejoin="round"/>
+<g stroke="#17191E" stroke-width="3.2" stroke-linecap="round"><line x1="77" y1="98" x2="77" y2="112"/><line x1="83.6" y1="98" x2="83.6" y2="112"/><line x1="90.2" y1="98" x2="90.2" y2="112"/><line x1="96.8" y1="98" x2="96.8" y2="112"/><line x1="103.4" y1="98" x2="103.4" y2="112"/><line x1="110" y1="98" x2="110" y2="112"/><line x1="116.6" y1="98" x2="116.6" y2="112"/><line x1="123.2" y1="98" x2="123.2" y2="112"/></g>
+<rect x="68" y="120" width="64" height="8" fill="#17191E"/>
+<rect x="73" y="133" width="10" height="5" rx="1.5" fill="#3FD17A" stroke="#17191E" stroke-width="1.5"/>
+<rect x="117" y="133" width="10" height="5" rx="1.5" fill="#FF8A1F" stroke="#17191E" stroke-width="1.5"/>
+<circle cx="100" cy="76" r="12" fill="#17191E"/>
+<path d="M95 67 Q90 55 83 52" fill="none" stroke="#17191E" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M105 67 Q110 55 117 52" fill="none" stroke="#17191E" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="83" cy="52" r="4.5" fill="#17191E"/><circle cx="117" cy="52" r="4.5" fill="#17191E"/>
+</g>
+</svg>

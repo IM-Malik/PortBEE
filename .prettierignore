@@ -1,0 +1,10 @@
+src/routeTree.gen.ts
+package-lock.json
+*.md
+src/lib/license/public-key.ts
+src/lib/license/release-key.ts
+/.output/
+data/
+/updates/
+/public/
+src/lib/oui/oui.json
